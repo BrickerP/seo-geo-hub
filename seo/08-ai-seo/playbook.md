@@ -70,6 +70,8 @@
 - 给 docs 与对比页加 schema.org `SoftwareApplication` + `TechArticle`。
 - 文档在**无 JS 环境（SSR）**下必须可读。
 
+> **与 Google 官方立场边界**：上述 `llms.txt` 与 `TechArticle` 建议主要服务于编码 Agent（Cursor / Claude Code 等）和社区通用语义场景；Google Search 已在 [Google Search & AI 官方文档精要](../../docs/official-docs/google-search-and-ai.md) 明确表示本身不使用 `llms.txt`、不要求为生成式 AI 搜索单独添加专用 schema，且 Google Search Gallery 仅支持通用 `Article`（不含 `TechArticle` 富结果）。落地时应按目标引擎分开权衡。
+
 ### Weeks 2–4 — 事实密度（论文第一杠杆）
 每个 top-10 页面添加：
 - 3 个统计数字（用「10k events/sec」而非「快」）

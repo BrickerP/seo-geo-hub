@@ -6,7 +6,7 @@
 
 ## 关联官方文档
 
-- • [Multi-Regional & Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) — 多地区、多语言站点专项指南
+- 📖 [Multi-Regional & Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) — 多语言与多地区站点的 URL 架构、语种识别与地理定向官方指南；Google 仅依据页面可见文本判断语种（忽略 HTML `lang` 属性与 URL），且忽略 `geo.position` 等地理 meta 标签，Googlebot 通常从美国抓取且不发 `Accept-Language`。各语言/地区须用独立 UTF-8 URL（按需选 ccTLD、子域或子目录，不推荐 `?loc=` 参数，注意 `.ai`/`.co`/`.io`/`.me`/`.tv`/`.eu`/`.asia` 等按 gTLD 处理），禁用按 IP/语言自动跳转、提供手动切换链接，同语种多地区重复页配合 `hreflang` 与 `rel="canonical"`。〔文档 2026-12-07，核验 2026-12-09〕
 - 📖 [New filtering and reporting capabilities in the Search Analytics API](https://developers.google.com/search/blog/2026/11/search-analytics-api-update) — Search Analytics API 新增 `brandedClassification`（品牌/非品牌词拆分，限符合条件站点）、`type: webMultimodal`（Lens / 圈选搜索 / 传图搜索，同步支持 BigQuery 导出）与 `filterLists` 多国家/多设备单次组合筛选；用于自动化看板与跨区域监控。〔文档 2026-11-16，核验 2026-12-09〕
 - [区域搜索引擎官方指南（百度 / Yandex / Naver）](../../docs/official-docs/ai-crawlers-and-platforms.md)
 

@@ -18,10 +18,10 @@
 - 📖 [Redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects) — 永久重定向让搜索结果显示目标页，临时重定向仍显示来源页。301/308 以及 0 秒 meta refresh 是永久；302/303/307 以及延迟 meta refresh 是临时，Googlebot 会跟，但不把目标当规范。优先服务器端跳转，JavaScript `location` 只在服务器端和 meta refresh 都做不到时再用。〔文档 2026-11-16，核验 2026-12-09〕
 - 📖 [JavaScript SEO Basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) — Google 分抓取、渲染、索引三阶段处理 JS；`robots.txt` 挡住的页面不会执行 JS，非 200 可能跳过渲染。规范链接优先写在原始 HTML 里，不要用 JS 改成另一个 URL。单页应用不要用 hash 路由承载内容；软 404 要跳到服务器返回 404 的 URL，或加上 `noindex`。〔文档 2026-03-04，核验 2026-12-09〕
 - 📖 [Mobile-first Indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) — 索引用的是智能手机抓到的移动版。响应式是同一 URL、同一 HTML，Google 推荐这种。动态提供和独立 URL 必须让移动版与桌面版的正文、标题、结构化数据和 robots 规则等价；独立 URL 时桌面版做 canonical，移动版做 alternate。移动版若 `noindex` 或内容更少，索引就按移动版缩水。〔文档 2025-12-10，核验 2026-12-09〕
-- • [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) — 核心网页指标的官方定义
+- 📖 [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) — Google 用真实用户体验衡量加载、响应与视觉稳定性的三项核心指标，与核心排序系统奖励良好页面体验的目标一致。良好阈值标准为 **LCP ≤ 2.5 秒**（加载）、**INP < 200 毫秒**（交互响应）、**CLS < 0.1**（视觉稳定性）；通过 Search Console 的 Core Web Vitals 报告与 web.dev 测量工具持续监控并定位退化页面。〔文档 2025-12-10，核验 2026-12-09〕
 - • [Page Experience](https://developers.google.com/search/docs/appearance/page-experience) — 页面体验指南入口
 - • [Schema.org](https://schema.org/docs/documents.html) — Schema.org 结构化数据词表与文档目录
-- • [Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) — 富结果类型目录
+- 📖 [Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) — Google Search 当前支持的富媒体结果结构化数据总目录（共 25 项），决定哪些 Schema.org 类型真正能触发搜索富结果而非只做语义标注。覆盖 `Article`、`Breadcrumb`、`Carousel`（须搭配 Recipe/Course list/Restaurant/Movie）、`Dataset`、`Discussion forum`、`Event`、`Job posting`、`Local business`、`Organization`、`Product`、`Profile page`、`Q&A`、`Recipe`、`Review snippet`（限 Book/Recipe/Movie/Product/Software App/Local business）、`Software app`、`Subscription and paywalled content`、`Video` 等（注：`FAQ`、`HowTo`、`TechArticle` 等不在当前有效富结果目录内）；部署 JSON-LD 前先对照此清单选型。〔文档 2026-10-16，核验 2026-12-09〕
 
 ## 子主题目录
 

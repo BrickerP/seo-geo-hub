@@ -61,16 +61,16 @@
   - 📖 [Mobile-first Indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) — 索引用的是智能手机抓到的移动版。响应式是同一 URL、同一 HTML，Google 推荐这种。动态提供和独立 URL 必须让移动版与桌面版的正文、标题、结构化数据和 robots 规则等价；独立 URL 时桌面版做 canonical，移动版做 alternate。移动版若 `noindex` 或内容更少，索引就按移动版缩水。〔文档 2025-12-10，核验 2026-12-09〕
   - 📖 [Crawlable Links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) — Google 能稳定抽取的是带 `href` 的 `<a>`；`<span href>`、只有 `onclick`、`javascript:` URL 都不可靠。锚文本要脱离上下文也能看懂。不信任的外链才用 `nofollow`，付费链用 `sponsored` 或 `nofollow`，用户能插入的链用 `ugc` 或 `nofollow`。〔文档 2025-12-10，核验 2026-12-09〕
   - 📖 [HTTP Status Codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes) — 2xx 才进入后续处理，但不保证收录。3xx 默认最多跟 10 跳（Google Inspection Tools 不跟）；301/308 是强规范信号，302/307 是弱信号。4xx（除 429）的正文丢弃，已索引 URL 会被移除；429 和 5xx 会降低抓取，持续 5xx 最终掉出索引。〔文档 2026-02-04，核验 2026-12-09〕
-- 呈现与结构化数据（未精读，仅摘要）：
-  - • [Title Links](https://developers.google.com/search/docs/appearance/title-link) — 搜索结果标题如何生成
-  - • [Meta Descriptions / Snippets](https://developers.google.com/search/docs/appearance/snippet) — 搜索结果摘要与 meta description 的官方说明
-  - • [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) — 核心网页指标的官方定义
+- 呈现与结构化数据：
+  - 📖 [Title Links](https://developers.google.com/search/docs/appearance/title-link) — 说明 Google 搜索结果标题链接如何自动生成（综合 `<title>`、主视觉标题、`<h1>`、`og:title`、大字号显著文本、页内/入站锚文本与 `WebSite` 结构化数据 9 类来源）；标题直接决定点击意愿且系统会在半空、年份过期、与正文不符、微模板重复、主标题不明确、语种/文字系统与正文不一致或站名重复时自动改写。每页写唯一简洁的 `<title>`、让首个可见 `<h1>` 视觉最突出、不用 `robots.txt` 挡抓（否则退回站外锚文本，挡索引用 `noindex`），机票页避免写易变价格。〔文档 2025-12-10，核验 2026-12-09〕
+  - 📖 [Meta Descriptions / Snippets](https://developers.google.com/search/docs/appearance/snippet) — 说明搜索结果摘要的生成与控制机制；摘要主要由页面正文按查询自动抽取，仅当 `<meta name="description">` 比正文片段更准确概括页面时才采用，无固定字数上限（按设备宽度截断）。控制展示用 `nosnippet`、`max-snippet:[number]` 与局部 HTML `data-nosnippet`；每页写唯一且含关键事实（作者/日期/价格等）的描述（大站可程序化生成，勿堆关键词），要争取 "Read more" 深链需保证正文默认可见且首屏 JS 不劫持滚动或清除 URL hash。〔文档 2026-04-20，核验 2026-12-09〕
+  - 📖 [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) — Google 用真实用户体验衡量加载、响应与视觉稳定性的三项核心指标，与核心排序系统奖励良好页面体验的目标一致。良好阈值标准为 **LCP ≤ 2.5 秒**（加载）、**INP < 200 毫秒**（交互响应）、**CLS < 0.1**（视觉稳定性）；通过 Search Console 的 Core Web Vitals 报告与 web.dev 测量工具持续监控并定位退化页面。〔文档 2025-12-10，核验 2026-12-09〕
   - • [Page Experience](https://developers.google.com/search/docs/appearance/page-experience) — 页面体验指南入口
   - • [Image SEO](https://developers.google.com/search/docs/appearance/google-images) — 图片抓取、索引与图片搜索
   - • [Video SEO](https://developers.google.com/search/docs/appearance/video) — 视频被发现与展示的条件
   - • [Structured Data Intro](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) — 结构化数据入门
-  - • [Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) — 富结果类型目录
-- 垂直场景（未精读，仅摘要）：
+  - 📖 [Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) — Google Search 当前支持的富媒体结果结构化数据总目录（共 25 项），决定哪些 Schema.org 类型真正能触发搜索富结果而非只做语义标注。覆盖 `Article`、`Breadcrumb`、`Carousel`（须搭配 Recipe/Course list/Restaurant/Movie）、`Dataset`、`Discussion forum`、`Event`、`Job posting`、`Local business`、`Organization`、`Product`、`Profile page`、`Q&A`、`Recipe`、`Review snippet`（限 Book/Recipe/Movie/Product/Software App/Local business）、`Software app`、`Subscription and paywalled content`、`Video` 等（注：`FAQ`、`HowTo`、`TechArticle` 等不在当前有效富结果目录内）；部署 JSON-LD 前先对照此清单选型。〔文档 2026-10-16，核验 2026-12-09〕
+- 垂直场景：
   - • [Ecommerce SEO](https://developers.google.com/search/docs/specialty/ecommerce) — 电商站点专项指南
-  - • [Multi-Regional & Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) — 多地区、多语言站点专项指南
+  - 📖 [Multi-Regional & Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) — 多语言与多地区站点的 URL 架构、语种识别与地理定向官方指南；Google 仅依据页面可见文本判断语种（忽略 HTML `lang` 属性与 URL），且忽略 `geo.position` 等地理 meta 标签，Googlebot 通常从美国抓取且不发 `Accept-Language`。各语言/地区须用独立 UTF-8 URL（按需选 ccTLD、子域或子目录，不推荐 `?loc=` 参数，注意 `.ai`/`.co`/`.io`/`.me`/`.tv`/`.eu`/`.asia` 等按 gTLD 处理），禁用按 IP/语言自动跳转、提供手动切换链接，同语种多地区重复页配合 `hreflang` 与 `rel="canonical"`。〔文档 2026-12-07，核验 2026-12-09〕
   - • [Google Business Profile 本地排名技巧](https://support.google.com/business/answer/7091) — 商家资料的本地排名说明（Support 文档，不是 Search Central）

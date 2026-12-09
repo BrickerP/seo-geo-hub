@@ -18,7 +18,7 @@
 ## 子主题目录
 
 ### Google Analytics 4
-监测自然搜索流量质量、着陆页参与度、关键事件（Key Events）以及 AI 助手引荐渠道（含 `utm_source=chatgpt.com` 等显式来源与无 Referrer 流量拆解）。
+监测自然搜索流量质量、着陆页参与度、关键事件（Key Events）以及 AI 助手引荐渠道（拆解可识别 Referrer / UTM 来源与无 Referrer 流量）。
 
 ### Google Search Console
 使用性能报告、Search Generative AI 效果报告、Property Groups（汇总官网与 YouTube/社媒账号表现）、URL 检查与索引覆盖报告。
