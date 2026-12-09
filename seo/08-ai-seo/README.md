@@ -10,6 +10,10 @@
 - [Anthropic Crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Perplexity Crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) · [Applebot](https://support.apple.com/en-us/119829)
 - 本仓精读：[Google Search & AI](../../docs/official-docs/google-search-and-ai.md) · [Bing & IndexNow](../../docs/official-docs/bing-and-indexnow.md) · [AI 爬虫与平台文档](../../docs/official-docs/ai-crawlers-and-platforms.md) · [开放标准](../../docs/official-docs/open-standards.md)
 
+## 实战手册
+
+> 想直接照做？见 [playbook.md](playbook.md)：分引擎引用逻辑、90 天落地清单、测量与工具选型、关键论文与批判（消化自社区资源 aeo-resources，纳入本仓一手核验体系）。
+
 ## 子主题目录
 
 ### AI 搜索可见度
