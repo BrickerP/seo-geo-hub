@@ -47,6 +47,27 @@
 
 ## 5. 技术 / 站内 / 本地 / 国际 / 电商专项入口
 
-- 抓取与索引：[Robots.txt 指南](https://developers.google.com/search/docs/crawling-indexing/robots/intro) · [Build & Submit a Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects) · [JavaScript SEO Basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) · [Mobile-first Indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) · [Crawlable Links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) · [HTTP Status Codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
-- 呈现与结构化数据：[Title Links](https://developers.google.com/search/docs/appearance/title-link) · [Meta Descriptions / Snippets](https://developers.google.com/search/docs/appearance/snippet) · [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) · [Page Experience](https://developers.google.com/search/docs/appearance/page-experience) · [Image SEO](https://developers.google.com/search/docs/appearance/google-images) · [Video SEO](https://developers.google.com/search/docs/appearance/video) · [Structured Data Intro](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) · [Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery)
-- 垂直场景：[Ecommerce SEO](https://developers.google.com/search/docs/specialty/ecommerce) · [Multi-Regional & Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) · [Google Business Profile 本地排名技巧](https://support.google.com/business/answer/7091)
+> 链接权重样板：`📖` 精读 = 读过该页全文，笔记按「是什么；为什么重要；怎么用」写，并附官方文档更新日期与本仓核验日。`•` 摘要 = 只说明这篇是什么、何时打开，没有逐段精读。无标记 = 待读。等级表示本仓读到哪，不表示文档本身重不重要。第 1–4 节仍是原有精要，还没按这套标记重标。
+
+- 抓取与索引（2026-12-09 精读）：
+  - 📖 [Robots.txt 指南](https://developers.google.com/search/docs/crawling-indexing/robots/intro) — 管理抓取流量的文件，不是把网页挡出 Google 的手段；Disallow 的网页仍可能只凭外链被索引且没有摘要，挡索引用 `noindex` 或鉴权，媒体文件才可以用它阻止出现在搜索结果。〔文档 2025-12-10，核验 2026-12-09〕
+  - 📖 [Build & Submit a Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) — 列出你希望被当成规范 URL 的地址；提交只是提示，不保证抓取。单文件上限 50MB（未压缩）或 50,000 URL，未通过 Search Console 提交时只覆盖所在目录的下级，所以放站点根目录。Google 忽略 `priority` 和 `changefreq`；`lastmod` 必须对得上真实更新，只写日期视为 UTC 午夜，写了时间就必须带时区。〔文档 2026-12-07，核验 2026-12-09〕
+  - 📖 [Canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) — 给重复 URL 指定首选版本。影响力排序是重定向、`rel="canonical"`、sitemap：前两者是强信号，sitemap 是弱信号，可以叠加，都不是指令；不指定时 Google 自己选。不要用 `robots.txt` 或站内 `noindex` 代替 canonical，规范页要自指，用绝对 URL，`hreflang` 的 canonical 必须是同语言或最佳替代语言。〔文档 2026-07-10，核验 2026-12-09〕
+  - 📖 [Redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects) — 永久重定向让搜索结果显示目标页，临时重定向仍显示来源页。301/308 以及 0 秒 meta refresh 是永久；302/303/307 以及延迟 meta refresh 是临时，Googlebot 会跟，但不把目标当规范。优先服务器端跳转，JavaScript `location` 只在服务器端和 meta refresh 都做不到时再用。〔文档 2026-11-16，核验 2026-12-09〕
+  - 📖 [JavaScript SEO Basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) — Google 分抓取、渲染、索引三阶段处理 JS；`robots.txt` 挡住的页面不会执行 JS，非 200 可能跳过渲染。规范链接优先写在原始 HTML 里，不要用 JS 改成另一个 URL。单页应用不要用 hash 路由承载内容；软 404 要跳到服务器返回 404 的 URL，或加上 `noindex`。〔文档 2026-03-04，核验 2026-12-09〕
+  - 📖 [Mobile-first Indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) — 索引用的是智能手机抓到的移动版。响应式是同一 URL、同一 HTML，Google 推荐这种。动态提供和独立 URL 必须让移动版与桌面版的正文、标题、结构化数据和 robots 规则等价；独立 URL 时桌面版做 canonical，移动版做 alternate。移动版若 `noindex` 或内容更少，索引就按移动版缩水。〔文档 2025-12-10，核验 2026-12-09〕
+  - 📖 [Crawlable Links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) — Google 能稳定抽取的是带 `href` 的 `<a>`；`<span href>`、只有 `onclick`、`javascript:` URL 都不可靠。锚文本要脱离上下文也能看懂。不信任的外链才用 `nofollow`，付费链用 `sponsored` 或 `nofollow`，用户能插入的链用 `ugc` 或 `nofollow`。〔文档 2025-12-10，核验 2026-12-09〕
+  - 📖 [HTTP Status Codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes) — 2xx 才进入后续处理，但不保证收录。3xx 默认最多跟 10 跳（Google Inspection Tools 不跟）；301/308 是强规范信号，302/307 是弱信号。4xx（除 429）的正文丢弃，已索引 URL 会被移除；429 和 5xx 会降低抓取，持续 5xx 最终掉出索引。〔文档 2026-02-04，核验 2026-12-09〕
+- 呈现与结构化数据（未精读，仅摘要）：
+  - • [Title Links](https://developers.google.com/search/docs/appearance/title-link) — 搜索结果标题如何生成
+  - • [Meta Descriptions / Snippets](https://developers.google.com/search/docs/appearance/snippet) — 搜索结果摘要与 meta description 的官方说明
+  - • [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) — 核心网页指标的官方定义
+  - • [Page Experience](https://developers.google.com/search/docs/appearance/page-experience) — 页面体验指南入口
+  - • [Image SEO](https://developers.google.com/search/docs/appearance/google-images) — 图片抓取、索引与图片搜索
+  - • [Video SEO](https://developers.google.com/search/docs/appearance/video) — 视频被发现与展示的条件
+  - • [Structured Data Intro](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) — 结构化数据入门
+  - • [Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) — 富结果类型目录
+- 垂直场景（未精读，仅摘要）：
+  - • [Ecommerce SEO](https://developers.google.com/search/docs/specialty/ecommerce) — 电商站点专项指南
+  - • [Multi-Regional & Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) — 多地区、多语言站点专项指南
+  - • [Google Business Profile 本地排名技巧](https://support.google.com/business/answer/7091) — 商家资料的本地排名说明（Support 文档，不是 Search Central）
