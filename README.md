@@ -15,6 +15,8 @@
   - [AI 爬虫与平台文档（OpenAI / Anthropic / Perplexity / Apple / Meta / Amazon / Cloudflare）](docs/official-docs/ai-crawlers-and-platforms.md)
   - [开放 Web 与 Agentic 标准（RFC 9309 / Schema.org / UCP / ACP / WebMCP / Content Signals / RSL / llms.txt）](docs/official-docs/open-standards.md)
 - `seo/`：对应下方 **12 大 SEO/GEO 知识模块** 的结构化目录骨架（每个模块包含子主题索引与对应官方文档映射）
+- `automation/`：**可执行自动化层**（与上面的知识索引互补）
+  - `automation/self-driving-seo/`：Agent 驱动的「自动驾驶 SEO」循环（Find → Draft → 人工发布 → 14 天 Watch），含 Agent Skill、零依赖 Python 脚本与 Automation 模板。通过 `git subtree` 并入上游 [KylonAI/self-driving-seo](https://github.com/KylonAI/self-driving-seo)，可随时同步上游更新（见文末「同步上游」）。
 
 ---
 
@@ -190,3 +192,35 @@
 | 10 | SEO 工具 | [seo/10-seo-tools](seo/10-seo-tools/README.md) | Ahrefs、Semrush、Screaming Frog、Google Analytics、Keywords Everywhere、SE Ranking、Ubersuggest、Search Console |
 | 11 | SEO 自动化 | [seo/11-seo-automation](seo/11-seo-automation/README.md) | AI SEO 工作流、自动化报告、关键词聚类、内容优化、自动化内链建设、API 集成、SEO 智能体 |
 | 12 | SEO 成果 | [seo/12-seo-outcomes](seo/12-seo-outcomes/README.md) | SEO 技巧、AI SEO 技巧、关键词研究技巧、内容优化技巧、外链建设技巧、流量增长、SEO 资源 |
+
+---
+
+## 四、自动化执行层：`automation/self-driving-seo`
+
+本仓库以「知识索引」为入口，以「自动化执行」为出口。`automation/self-driving-seo/` 把上游 [KylonAI/self-driving-seo](https://github.com/KylonAI/self-driving-seo)（MIT）以 `git subtree` 并入，形成一条 **human-in-the-loop 的 SEO 闭环**：
+
+1. **Find** — 拉 Search Console，过滤品牌词，捞出 position 4–15、曝光上升的页面。
+2. **Draft** — 把安全机械修复（title/meta、canonical、FAQ/Breadcrumb JSON-LD、内链）合并成**每天一个滚动 draft**。
+3. **You publish** — 人工审一次 diff，点一次 Publish；Agent 绝不碰 `robots.txt`、删线上页或动跟踪像素。
+4. **Watch** — 发布后 14 天每日校验 HTTP 200 + 标签 + 流量对比基线，掉超 25% 告警回滚。
+
+四条并行赛道（品类/竞品、模板/任务、站外引用、已排名页 4–15）分别计分，避免效果混在一起。
+
+**内容**：
+
+- `skills/self-driving-seo/` — 可安装的 Agent Skill（`SKILL.md` + 四赛道规则 + Keyword Desk schema）
+- `scripts/weekly_scoreboard.py` — 非品牌增长曲线与四赛道拆分（纯标准库）
+- `scripts/watch_guardrail.py` — 14 天发布后回归监控（HTTP 200 / 标签 / JSON-LD / 流量）
+- `automations/` — 每日滚动 draft 与每周四赛道记分板的 Automation 模板
+- `tests/` — 11 个单元测试：`python3 -m unittest discover -s automation/self-driving-seo/tests -v`
+
+### 同步上游
+
+上游更新时，在本仓库根目录执行：
+
+```bash
+git subtree pull --prefix=automation/self-driving-seo \
+  https://github.com/KylonAI/self-driving-seo.git main --squash
+```
+
+> 注：上游为快速迭代仓库，README 中的效果数据为作者自述；接入自有 GSC 前请先跑 `--dry-run` 与 fixtures 验证。
