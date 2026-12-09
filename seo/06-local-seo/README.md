@@ -1,11 +1,13 @@
 # 06 · 本地 SEO（Local SEO）
 
 > 面向区域化服务与实体门店的地图包、本地商户档案与周边搜索可见度优化。
+>
+> 阅读深度标记：`📖` 精读 = 读过该页全文并核验要点与文档日期；`•` 摘要 = 仅标明主题范围、未逐段精读；无标记 = 尚未打开核验。等级仅表示本仓阅读进度，不代表文档本身重要性。
 
 ## 关联官方文档
 
-- [Tips to improve your local ranking on Google（Google Business Profile Help）](https://support.google.com/business/answer/7091)
-- [Schema.org LocalBusiness 文档](https://schema.org/docs/documents.html)
+- • [Google Business Profile 本地排名技巧](https://support.google.com/business/answer/7091) — 商家资料的本地排名说明（Support 文档，不是 Search Central）
+- • [Schema.org](https://schema.org/docs/documents.html) — Schema.org 结构化数据词表与文档目录
 
 ## 子主题目录
 

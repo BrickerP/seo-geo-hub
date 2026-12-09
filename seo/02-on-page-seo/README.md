@@ -1,15 +1,17 @@
 # 02 · 站内 SEO（On-Page SEO）
 
 > 面向页面自身结构、语义信号与摘要表达的优化，直接影响搜索引擎理解主题及生成式回答的片段抽取质量。
+>
+> 阅读深度标记：`📖` 精读 = 读过该页全文并核验要点与文档日期；`•` 摘要 = 仅标明主题范围、未逐段精读；无标记 = 尚未打开核验。等级仅表示本仓阅读进度，不代表文档本身重要性。
 
 ## 关联官方文档
 
-- [Title Links（页面标题链接规范）](https://developers.google.com/search/docs/appearance/title-link)
-- [Meta Descriptions / Snippets（元描述与摘要控制）](https://developers.google.com/search/docs/appearance/snippet)
-- [Image SEO Best Practices](https://developers.google.com/search/docs/appearance/google-images)
-- [SEO Link Best Practices（可抓取内链）](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
-- [Structured Data Intro](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
-- [Microsoft: Optimizing Your Content for Inclusion in AI Search Answers](https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers)
+- • [Title Links](https://developers.google.com/search/docs/appearance/title-link) — 搜索结果标题如何生成
+- • [Meta Descriptions / Snippets](https://developers.google.com/search/docs/appearance/snippet) — 搜索结果摘要与 meta description 的官方说明
+- • [Image SEO](https://developers.google.com/search/docs/appearance/google-images) — 图片抓取、索引与图片搜索
+- 📖 [Crawlable Links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) — Google 能稳定抽取的是带 `href` 的 `<a>`；`<span href>`、只有 `onclick`、`javascript:` URL 都不可靠。锚文本要脱离上下文也能看懂。不信任的外链才用 `nofollow`，付费链用 `sponsored` 或 `nofollow`，用户能插入的链用 `ugc` 或 `nofollow`。〔文档 2025-12-10，核验 2026-12-09〕
+- • [Structured Data Intro](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) — 结构化数据入门
+- 📖 [Optimizing Your Content for Inclusion in AI Search Answers](https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers) — Microsoft Advertising 发布的 AI 搜索答案内容优化指南；指出 AI 助手不会像人一样通读整页，而是将页面拆解（parse）成可评估、可组合的模块化语义块（snippability）。保持 `<title>`/`H1`/description 一致，用 H2/H3 问句配合列表、表格、Q&A 与 JSON-LD Schema，避免文字墙及把关键信息藏在标签页、折叠菜单、PDF 或纯图片中。〔文档 2025-10-08，核验 2026-12-09〕
 
 ## 子主题目录
 

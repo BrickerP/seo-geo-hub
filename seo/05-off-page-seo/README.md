@@ -1,12 +1,14 @@
 # 05 · 站外 SEO（Off-Page SEO）
 
 > 站外信号同时影响经典搜索的权威度评估，以及生成式 AI 引擎对品牌真实性与第三方共识的判断。
+>
+> 阅读深度标记：`📖` 精读 = 读过该页全文并核验要点与文档日期；`•` 摘要 = 仅标明主题范围、未逐段精读；无标记 = 尚未打开核验。等级仅表示本仓阅读进度，不代表文档本身重要性。
 
 ## 关联官方文档
 
-- [Google Spam Policies（Link Spam 规则）](https://developers.google.com/search/docs/essentials/spam-policies)
-- [Google: How to be heard within the AI search conversation（跨网讨论与多平台声量）](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation)
-- [Google AI Optimization Guide（不提倡刷虚假提及）](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- 📖 [Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies) — 界定隐藏伪装、门页、过期域名滥用、链接垃圾、规模化低质内容滥用（Scaled Content Abuse）与站点声誉政策（Site reputation policy，EEA 外可能人工处置、EEA 内改为独立于主域评估）；用于合规红线自查，商业链接须标 `rel="nofollow"` 或 `rel="sponsored"`。〔文档 2026-11-23，核验 2026-12-09〕
+- 📖 [How to be heard within the AI search conversation](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation) — Google 关于对话式 AI 搜索生态的实战指南；指出 AI Mode 的平均查询长度已达到传统搜索的 **3 倍**、全球每 5 次 AI Mode 查询中有 1 次使用语音/图片/文档等多模态输入，AI 回答会同时引用网页、博客、讨论帖、视频与社媒内容来呈现跨网对话。用 GSC 新指标找话题缺口，补充一手实证与图文视频，绑定 Platform Properties（YouTube / Instagram / TikTok / X），真实参与社区讨论并接入 Favorites 按钮。〔文档 2026-12-01，核验 2026-12-09〕
+- 📖 [Google's Guide to Optimizing for Generative AI Features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) — Google 搜索生成式 AI 特性（AI Overviews / AI Mode）官方优化指南；底层仍依托核心搜索排序与质量系统，叠加 **RAG / Grounding** 与 **Query Fan-Out** 机制。专注非同质化一手内容与清晰技术结构，避免迎合式改写或围绕 fan-out 词批量造页。〔文档 2026-12-02，核验 2026-12-09〕
 
 ## 子主题目录
 

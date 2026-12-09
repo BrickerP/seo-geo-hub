@@ -1,8 +1,10 @@
 # 08 · AI SEO 实战手册（GEO / AEO Playbook）
 
-> 本页把社区精选资源 [wespreadjam/aeo-resources](https://github.com/wespreadjam/aeo-resources)（MIT，2026-10 建库）的实战精华**翻译重写**并纳入本仓「一手核验」体系，与 [README](README.md) 的官方文档索引互补：README 讲「平台规则与合规」，本页讲「怎么真正拿到 AI 引用」。
+> 本页把社区精选资源 • [wespreadjam/aeo-resources](https://github.com/wespreadjam/aeo-resources)（MIT，2026-10 建库）的实战精华**翻译重写**并纳入本仓「一手核验」体系，与 [README](README.md) 的官方文档索引互补：README 讲「平台规则与合规」，本页讲「怎么真正拿到 AI 引用」。
 >
 > **核验声明**：下文数据点（引擎引用源占比、域名重叠率、零点击比例等）均转引自第三方 benchmark 或论文，非本仓独立复核；工具描述来自各产品公开页，非独立评测。接入生产前请按「一手来源」自行复核。
+>
+> 阅读深度标记：`📖` 精读 = 读过该页全文并核验要点与文档日期；`•` 摘要 = 仅标明主题范围、未逐段精读；无标记 = 尚未打开核验。等级仅表示本仓阅读进度，不代表文档本身重要性。
 
 ---
 
@@ -63,7 +65,7 @@
 在 ChatGPT / Perplexity / Google AI Mode / Claude 上跑，记录：**是否出现(present) / 是否被引用(cited, 记 URL) / 是否准确(accurate)**。这是基线。
 
 ### Week 1 — 技术准入
-- 根目录上线 `llms.txt`（[llmstxt.org](https://llmstxt.org/)）。
+- 根目录上线 `llms.txt`：📖 [llmstxt.org](https://llmstxt.org/) — Jeremy Howard 提出的 `/llms.txt`（当前 v2.1）规范提案，建议在站点根或子路径提供结构化 Markdown 导航（必需 H1，可选引用摘要、`Base URL:` 与 H2 文件列表），并为页面提供 `.md` 副本及 `rel="alternate" type="text/markdown"` / `rel="describedby"` 链接关系；已被 Mintlify、OpenAI / Anthropic / Gemini 文档站及 Lighthouse 代理浏览检查采用（注：Google Search 已在官方文档明确表示本身不使用该文件）。〔文档 2024-09-03，核验 2026-12-09〕
 - 检查 `robots.txt`：`GPTBot`、`ClaudeBot`、`PerplexityBot`、`Google-Extended`，**有意识地**决定放行策略。
 - 给 docs 与对比页加 schema.org `SoftwareApplication` + `TechArticle`。
 - 文档在**无 JS 环境（SSR）**下必须可读。
@@ -121,6 +123,6 @@
 
 ## 参考
 
-- 原始资源清单：[wespreadjam/aeo-resources](https://github.com/wespreadjam/aeo-resources)（MIT）
-- 配套开源审计 skill：[wespreadjam/openaeo](https://github.com/wespreadjam/openaeo)
+- • [wespreadjam/aeo-resources](https://github.com/wespreadjam/aeo-resources) — 社区整理的 AEO/GEO 实践与资源仓库
+- • [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) — 开源 AEO 审计 Skill 与方法论仓库
 - 本仓官方文档索引：[Google Search & AI](../../docs/official-docs/google-search-and-ai.md) · [Bing & IndexNow](../../docs/official-docs/bing-and-indexnow.md) · [AI 爬虫与平台文档](../../docs/official-docs/ai-crawlers-and-platforms.md) · [开放标准](../../docs/official-docs/open-standards.md)
