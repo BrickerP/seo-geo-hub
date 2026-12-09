@@ -1,11 +1,13 @@
 # 07 · 国际 SEO（International SEO）
 
 > 面向多语言与跨国家/地区市场的 URL 结构、本地化内容对等性与 `hreflang` 信号管理。
+>
+> 阅读深度标记：`📖` 精读 = 读过该页全文并核验要点与文档日期；`•` 摘要 = 仅标明主题范围、未逐段精读；无标记 = 尚未打开核验。等级仅表示本仓阅读进度，不代表文档本身重要性。
 
 ## 关联官方文档
 
-- [Managing Multi-Regional and Multilingual Sites（Google Search Central）](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
-- [Search Analytics API（多国家/多地区分组过滤，2026-11）](https://developers.google.com/search/blog/2026/11/search-analytics-api-update)
+- • [Multi-Regional & Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) — 多地区、多语言站点专项指南
+- 📖 [New filtering and reporting capabilities in the Search Analytics API](https://developers.google.com/search/blog/2026/11/search-analytics-api-update) — Search Analytics API 新增 `brandedClassification`（品牌/非品牌词拆分，限符合条件站点）、`type: webMultimodal`（Lens / 圈选搜索 / 传图搜索，同步支持 BigQuery 导出）与 `filterLists` 多国家/多设备单次组合筛选；用于自动化看板与跨区域监控。〔文档 2026-11-16，核验 2026-12-09〕
 - [区域搜索引擎官方指南（百度 / Yandex / Naver）](../../docs/official-docs/ai-crawlers-and-platforms.md)
 
 ## 子主题目录
