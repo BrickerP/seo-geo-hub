@@ -42,4 +42,4 @@
 结合一手平台报告与 API 追踪效果：
 - **Google Search Console**：📖 [Deeper insights into your Search generative AI and property group performance](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) — 扩展四项 GSC 能力：Insights 中的 **AI Query Groups 与 Impression Share**（曝光 >100 的词组按 5 档 20% 区间展示）、生成式 AI 报告的 **AI Clicks & CTR**、**Platform Properties**（YouTube / Instagram / TikTok / X）AI 效果报告，以及 **Property Groups** 跨渠道统一总览；用于定位话题缺口与品牌跨平台 AI 流量归因。〔文档 2026-12-01，核验 2026-12-09〕
 - **Bing Webmaster Tools**：📖 [New AI Visibility Insights in Bing Webmaster Tools: Intents, Topics, Citation Share, Compare](https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/) — 扩展四项全球预览能力：新增 **Intents**（意图分类）、**Topics**（将相关 Grounding Queries 聚成主题）、**Citation Share**（单查询下己方引用占全网引用比例，属观察指标非排名分数）与 **Compare**（跨时段叠加对比），用于按意图和主题评估 AI 可见度变化。〔文档 2026-06-16，核验 2026-12-09〕
-- **ChatGPT 归因**：追踪 `utm_source=chatgpt.com` 引荐流量及 Business Hub 28 天统计窗口
+- **ChatGPT 归因**：通过站内分析监测 ChatGPT 来源引荐流量，并结合 Business Hub 聚合提及数、官网点击与发现主题洞察

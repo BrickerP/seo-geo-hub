@@ -6,8 +6,8 @@
 
 ## 关联官方文档
 
-- • [Title Links](https://developers.google.com/search/docs/appearance/title-link) — 搜索结果标题如何生成
-- • [Meta Descriptions / Snippets](https://developers.google.com/search/docs/appearance/snippet) — 搜索结果摘要与 meta description 的官方说明
+- 📖 [Title Links](https://developers.google.com/search/docs/appearance/title-link) — 说明 Google 搜索结果标题链接如何自动生成（综合 `<title>`、主视觉标题、`<h1>`、`og:title`、大字号显著文本、页内/入站锚文本与 `WebSite` 结构化数据 9 类来源）；标题直接决定点击意愿且系统会在半空、年份过期、与正文不符、微模板重复、主标题不明确、语种/文字系统与正文不一致或站名重复时自动改写。每页写唯一简洁的 `<title>`、让首个可见 `<h1>` 视觉最突出、不用 `robots.txt` 挡抓（否则退回站外锚文本，挡索引用 `noindex`），机票页避免写易变价格。〔文档 2025-12-10，核验 2026-12-09〕
+- 📖 [Meta Descriptions / Snippets](https://developers.google.com/search/docs/appearance/snippet) — 说明搜索结果摘要的生成与控制机制；摘要主要由页面正文按查询自动抽取，仅当 `<meta name="description">` 比正文片段更准确概括页面时才采用，无固定字数上限（按设备宽度截断）。控制展示用 `nosnippet`、`max-snippet:[number]` 与局部 HTML `data-nosnippet`；每页写唯一且含关键事实（作者/日期/价格等）的描述（大站可程序化生成，勿堆关键词），要争取 "Read more" 深链需保证正文默认可见且首屏 JS 不劫持滚动或清除 URL hash。〔文档 2026-04-20，核验 2026-12-09〕
 - • [Image SEO](https://developers.google.com/search/docs/appearance/google-images) — 图片抓取、索引与图片搜索
 - 📖 [Crawlable Links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) — Google 能稳定抽取的是带 `href` 的 `<a>`；`<span href>`、只有 `onclick`、`javascript:` URL 都不可靠。锚文本要脱离上下文也能看懂。不信任的外链才用 `nofollow`，付费链用 `sponsored` 或 `nofollow`，用户能插入的链用 `ugc` 或 `nofollow`。〔文档 2025-12-10，核验 2026-12-09〕
 - • [Structured Data Intro](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) — 结构化数据入门
